@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estech Media — Beyond Creativity | Your Digital World, Designed, Developed and Secured</title>
+<meta name="description" content="Estech Media is a technology and digital solutions company in Lusaka, Zambia. Website design and development, web management, cybersecurity, hosting and digital consultancy.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   ESTECH MEDIA — STYLESHEET
+   Palette: Brown + White
+   ========================================================================== */
+
+:root{
+  /* ---------- 1. CHANGE THIS ONE LINE TO SWAP THE BACKGROUND IMAGE ---------- */
+  --bg-image: url("Estech.jpg");
+  /* -------------------------------------------------------------------------- */
+
+  --brown-900:#2B1B12;
+  --brown-800:#3E2A1E;
+  --brown-700:#5A3E2B;
+  --brown-600:#7A5538;
+  --brown-500:#9A6F4B;
+  --tan-400:#C9A27E;
+  --tan-300:#E0C7AC;
+
+  --cream:#FBF8F4;
+  --white:#FFFFFF;
+  --ink:#2B1B12;
+  --muted:#6B5B4E;
+  --line:rgba(154,111,75,.22);
+
+  --wa:#25D366;
+  --wa-dark:#128C7E;
+
+  --radius:16px;
+  --shadow-lg:0 24px 60px rgba(0,0,0,.38);
+  --shadow-sm:0 10px 28px rgba(43,27,18,.12);
+  --ease:cubic-bezier(.22,.8,.28,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+    background-image: var(--bg-image);
+    background-size: contain;
+    background-repeat: repeat;
+    background-position: center;
+    background-color: black;
+
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color:var(--ink);
+  line-height:1.7;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+ul,ol{list-style:none}
+
+/* ==========================================================================
+   STATIC BACKGROUND LAYER
+   ========================================================================== */
+.bg-fixed{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background-image:var(--bg-image);
+  background-size:cover;
+  background-position:center center;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+.bg-fixed::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    180deg,
+    rgba(43,27,18,.82) 0%,
+    rgba(43,27,18,.58) 32%,
+    rgba(43,27,18,.62) 68%,
+    rgba(43,27,18,.86) 100%
+  );
+}
+
+/* ==========================================================================
+   HEADER / NAVIGATION
+   ========================================================================== */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(43,27,18,.94);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(201,162,126,.28);
+}
+.nav{
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 24px;
+  height:74px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+}
+.brand-mark{
+  width:42px;height:42px;
+  border-radius:11px;
+  background:linear-gradient(135deg,var(--tan-400),var(--brown-700));
+  display:grid;place-items:center;
+  font-family:'Playfair Display',serif;
+  font-weight:700;
+  font-size:19px;
+  color:#fff;
+  box-shadow:0 6px 16px rgba(0,0,0,.4);
+}
+.brand-logo{
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 50%;
+
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+.nav-links a{
+  display:block;
+  color:rgba(255,255,255,.82);
+  text-decoration:none;
+  font-size:13.5px;
+  font-weight:500;
+  padding:9px 14px;
+  border-radius:9px;
+  transition:color .25s var(--ease), background .25s var(--ease);
+  white-space:nowrap;
+}
+.nav-links a:hover{color:#fff;background:rgba(201,162,126,.18)}
+
+.nav-cta > a{
+  background:linear-gradient(135deg,var(--brown-500),var(--brown-700));
+  color:#fff !important;
+  font-weight:600;
+  padding:10px 20px !important;
+  border-radius:999px !important;
+  border:1px solid rgba(201,162,126,.5);
+  box-shadow:0 6px 18px rgba(0,0,0,.3);
+  margin-left:8px;
+}
+.nav-cta > a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.42)}
+
+.nav-toggle{
+  display:none;
+  width:44px;height:44px;
+  border-radius:11px;
+  background:transparent;
+  border:1px solid rgba(201,162,126,.45);
+  color:#fff;
+  font-size:20px;
+  cursor:pointer;
+  place-items:center;
+  transition:background .25s;
+}
+.nav-toggle:hover{background:rgba(201,162,126,.18)}
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+.hero{
+  min-height:calc(100vh - 74px);
+  min-height:calc(100svh - 74px);
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:90px 24px 110px;
+  position:relative;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:160px;
+  background:linear-gradient(180deg,transparent,rgba(43,27,18,.55));
+  pointer-events:none;
+}
+.hero-inner{max-width:920px;position:relative;z-index:2}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:11.5px;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  font-weight:600;
+  color:var(--tan-300);
+  border:1px solid rgba(201,162,126,.45);
+  background:rgba(43,27,18,.45);
+  padding:9px 20px;
+  border-radius:999px;
+  margin-bottom:30px;
+}
+.eyebrow::before{
+  content:"";
+  width:7px;height:7px;
+  background:var(--tan-400);
+  border-radius:2px;
+  transform:rotate(45deg);
+}
+
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-weight:700;
+  font-size:clamp(2.4rem,6.6vw,4.5rem);
+  line-height:1.06;
+  letter-spacing:-.02em;
+  color:#fff;
+  margin-bottom:24px;
+}
+.hero h1 em{
+  font-style:normal;
+  color:var(--tan-400);
+}
+.hero p{
+  color:rgba(255,255,255,.86);
+  font-size:clamp(1rem,2vw,1.16rem);
+  max-width:660px;
+  margin:0 auto 38px;
+}
+
+.hero-actions{
+  display:flex;
+  gap:14px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:14px 28px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:600;
+  text-decoration:none;
+  cursor:pointer;
+  transition:transform .25s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease);
+  border:1px solid transparent;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--brown-500),var(--brown-700));
+  color:#fff;
+  border-color:rgba(201,162,126,.55);
+  box-shadow:0 10px 26px rgba(0,0,0,.35);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.45)}
+
+.btn-ghost{
+  background:rgba(255,255,255,.06);
+  color:#fff;
+  border-color:rgba(255,255,255,.38);
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+}
+.btn-ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-3px)}
+
+.btn-wa{
+  background:linear-gradient(135deg,var(--wa),var(--wa-dark));
+  color:#fff;
+  border-color:rgba(255,255,255,.35);
+  box-shadow:0 10px 26px rgba(37,211,102,.32);
+}
+.btn-wa:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(37,211,102,.42)}
+.btn-wa svg{width:18px;height:18px;fill:currentColor}
+
+/* ==========================================================================
+   LAYOUT — WHITE PANELS FLOATING OVER THE BACKGROUND
+   ========================================================================== */
+.wrap{
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 24px 40px;
+}
+.card{
+  background:var(--cream);
+  border:1px solid rgba(201,162,126,.4);
+  border-radius:var(--radius);
+  padding:clamp(28px,5vw,64px);
+  margin-bottom:28px;
+  box-shadow:var(--shadow-lg);
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;bottom:0;
+  width:5px;
+  background:linear-gradient(180deg,var(--tan-400),var(--brown-700));
+  opacity:.85;
+}
+
+.card--dark{
+  background:rgba(43,27,18,.80);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  border-color:rgba(201,162,126,.35);
+  color:#fff;
+}
+.card--dark::before{background:linear-gradient(180deg,var(--tan-400),transparent)}
+
+.section-head{
+  margin-bottom:44px;
+  max-width:780px;
+}
+.section-tag{
+  display:inline-block;
+  position:relative;
+  padding-left:46px;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--brown-600);
+  margin-bottom:14px;
+}
+.section-tag::before{
+  content:"";
+  position:absolute;
+  left:0;top:50%;
+  width:34px;height:2px;
+  background:var(--tan-400);
+}
+h2{
+  font-family:'Playfair Display',serif;
+  font-weight:700;
+  font-size:clamp(1.7rem,3.6vw,2.5rem);
+  line-height:1.18;
+  letter-spacing:-.01em;
+  color:var(--brown-900);
+  margin-bottom:16px;
+}
+.section-head p{
+  color:var(--muted);
+  font-size:1.02rem;
+}
+.card--dark h2{color:#fff}
+.card--dark .section-tag{color:var(--tan-300)}
+.card--dark .section-head p{color:rgba(255,255,255,.78)}
+
+h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.18rem;
+  font-weight:700;
+  color:var(--brown-800);
+  line-height:1.3;
+  margin-bottom:10px;
+}
+.card--dark h3{color:#fff}
+
+.tick{
+  display:grid;
+  gap:8px;
+  margin-top:18px;
+}
+.tick li{
+  position:relative;
+  padding-left:24px;
+  font-size:.93rem;
+  color:var(--muted);
+  line-height:1.55;
+}
+.tick li::before{
+  content:"";
+  position:absolute;
+  left:2px;top:.62em;
+  width:7px;height:7px;
+  background:var(--tan-400);
+  border-radius:2px;
+  transform:rotate(45deg);
+}
+.card--dark .tick li{color:rgba(255,255,255,.78)}
+
+/* ==========================================================================
+   SERVICES
+   ========================================================================== */
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(310px,1fr));
+  gap:22px;
+}
+.service{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:28px 26px;
+  position:relative;
+  overflow:hidden;
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
+}
+.service::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:4px;
+  background:linear-gradient(90deg,var(--tan-400),var(--brown-700));
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .35s var(--ease);
+}
+.service:hover{
+  transform:translateY(-5px);
+  box-shadow:0 18px 40px rgba(43,27,18,.14);
+  border-color:rgba(154,111,75,.45);
+}
+.service:hover::before{transform:scaleX(1)}
+
+.service-num{
+  display:inline-grid;
+  place-items:center;
+  width:38px;height:38px;
+  border-radius:10px;
+  background:linear-gradient(135deg,var(--tan-300),var(--tan-400));
+  color:var(--brown-800);
+  font-weight:700;
+  font-size:14px;
+  margin-bottom:16px;
+}
+.service p.lead{font-size:.95rem;color:var(--muted)}
+.service .note{
+  margin-top:18px;
+  font-size:.86rem;
+  font-style:italic;
+  color:var(--brown-600);
+  padding-top:14px;
+  border-top:1px dashed rgba(154,111,75,.3);
+}
+
+/* ==========================================================================
+   WHY CHOOSE US
+   ========================================================================== */
+.why-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+}
+.why-item{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:26px 24px;
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.why-item:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(43,27,18,.12)}
+.why-icon{
+  width:44px;height:44px;
+  border-radius:11px;
+  background:linear-gradient(135deg,var(--brown-600),var(--brown-800));
+  color:var(--tan-300);
+  display:grid;place-items:center;
+  font-size:17px;
+  margin-bottom:16px;
+}
+.why-item p{font-size:.93rem;color:var(--muted)}
+
+/* ==========================================================================
+   APPROACH / STEPS
+   ========================================================================== */
+.steps{display:grid;gap:14px}
+.steps li{
+  display:flex;
+  align-items:flex-start;
+  gap:20px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:22px 26px;
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.steps li:hover{transform:translateX(6px);box-shadow:0 12px 28px rgba(43,27,18,.10)}
+.step-num{
+  flex-shrink:0;
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;
+  font-weight:700;
+  color:var(--tan-400);
+  line-height:1;
+  min-width:46px;
+}
+.steps h3{margin-bottom:5px;font-size:1.05rem}
+.steps p{font-size:.93rem;color:var(--muted)}
+
+/* ==========================================================================
+   WHO WE SERVE — CHIPS
+   ========================================================================== */
+.chips{display:flex;flex-wrap:wrap;gap:11px}
+.chips li{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:11px 22px;
+  font-size:.9rem;
+  font-weight:500;
+  color:var(--brown-700);
+  transition:.28s var(--ease);
+  cursor:default;
+}
+.chips li:hover{
+  background:linear-gradient(135deg,var(--brown-600),var(--brown-800));
+  color:#fff;
+  border-color:transparent;
+  transform:translateY(-3px);
+  box-shadow:0 10px 22px rgba(43,27,18,.22);
+}
+
+/* ==========================================================================
+   VISION & MISSION
+   ========================================================================== */
+.vm-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:22px;
+}
+.vm-item{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(201,162,126,.35);
+  border-radius:12px;
+  padding:32px 28px;
+}
+.vm-item .vm-label{
+  display:inline-block;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--tan-400);
+  margin-bottom:14px;
+}
+.vm-item p{color:rgba(255,255,255,.85);font-size:1rem}
+
+/* ==========================================================================
+   CONTACT / CTA
+   ========================================================================== */
+.contact-body{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:40px;
+  align-items:start;
+}
+.contact-info{display:grid;gap:14px}
+
+.contact-row{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(201,162,126,.3);
+  border-radius:12px;
+  padding:18px 22px;
+  text-decoration:none;
+  color:#fff;
+  transition:.28s var(--ease);
+  cursor:pointer;
+}
+.contact-row:hover{
+  background:rgba(201,162,126,.16);
+  transform:translateX(5px);
+  border-color:rgba(201,162,126,.55);
+}
+.contact-row .ci{
+  width:42px;height:42px;
+  flex-shrink:0;
+  border-radius:10px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--tan-400),var(--brown-600));
+  color:#fff;
+}
+.contact-row .ci svg{width:20px;height:20px;display:block}
+.contact-row .ci svg.stroke{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.contact-row .ci svg.fill{fill:currentColor}
+.contact-row .ci.wa{background:linear-gradient(135deg,var(--wa),var(--wa-dark))}
+
+.contact-row .lbl{
+  display:block;
+  font-size:10.5px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--tan-300);
+  margin-bottom:2px;
+}
+.contact-row .val{font-size:.98rem;font-weight:500;word-break:break-word}
+.contact-row .arrow{
+  margin-left:auto;
+  color:rgba(255,255,255,.4);
+  font-size:18px;
+  transition:transform .25s var(--ease), color .25s var(--ease);
+}
+.contact-row:hover .arrow{transform:translateX(4px);color:var(--tan-300)}
+
+.contact-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:4px;
+}
+
+/* ==========================================================================
+   FLOATING WHATSAPP BUTTON
+   ========================================================================== */
+.wa-float{
+  position:fixed;
+  bottom:24px;
+  right:24px;
+  z-index:99;
+  width:58px;height:58px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--wa),var(--wa-dark));
+  display:grid;
+  place-items:center;
+  box-shadow:0 12px 30px rgba(37,211,102,.45);
+  transition:transform .25s var(--ease), box-shadow .25s var(--ease);
+  animation:waPulse 2.4s infinite;
+}
+.wa-float:hover{
+  transform:scale(1.08) translateY(-3px);
+  box-shadow:0 16px 38px rgba(37,211,102,.6);
+}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+.wa-float::after{
+  content:"Chat with us on WhatsApp";
+  position:absolute;
+  right:70px;
+  top:50%;
+  transform:translateY(-50%) translateX(8px);
+  background:var(--brown-900);
+  color:#fff;
+  font-size:12.5px;
+  font-weight:500;
+  padding:8px 14px;
+  border-radius:8px;
+  white-space:nowrap;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s var(--ease), transform .25s var(--ease);
+  border:1px solid rgba(201,162,126,.4);
+}
+.wa-float:hover::after{opacity:1;transform:translateY(-50%) translateX(0)}
+
+@keyframes waPulse{
+  0%,100%{box-shadow:0 12px 30px rgba(37,211,102,.45), 0 0 0 0 rgba(37,211,102,.5)}
+  50%{box-shadow:0 12px 30px rgba(37,211,102,.45), 0 0 0 14px rgba(37,211,102,0)}
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.site-footer{
+  background:var(--brown-900);
+  border-top:1px solid rgba(201,162,126,.28);
+  padding:56px 24px 30px;
+  color:rgba(255,255,255,.7);
+}
+.footer-inner{
+  max-width:1180px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr;
+  gap:40px;
+  padding-bottom:36px;
+  border-bottom:1px solid rgba(201,162,126,.18);
+}
+.footer-brand p{
+  font-size:.92rem;
+  margin-top:16px;
+  max-width:340px;
+  color:rgba(255,255,255,.62);
+}
+.footer-col h4{
+  font-size:11.5px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--tan-400);
+  margin-bottom:16px;
+  font-weight:700;
+}
+.footer-col a{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:rgba(255,255,255,.68);
+  text-decoration:none;
+  font-size:.9rem;
+  padding:5px 0;
+  transition:color .25s, padding-left .25s;
+}
+.footer-col a:hover{color:var(--tan-300);padding-left:6px}
+.footer-col a svg{width:15px;height:15px;flex-shrink:0}
+
+.footer-bottom{
+  max-width:1180px;
+  margin:0 auto;
+  padding-top:24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  font-size:.82rem;
+  color:rgba(255,255,255,.45);
+}
+.footer-bottom a{
+  color:rgba(255,255,255,.6);
+  text-decoration:none;
+  transition:color .25s;
+}
+.footer-bottom a:hover{color:var(--tan-300)}
+.footer-bottom .sep{color:rgba(255,255,255,.25);margin:0 6px}
+
+/* ==========================================================================
+   SCROLL REVEAL
+   ========================================================================== */
+.reveal{
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity .75s var(--ease), transform .75s var(--ease);
+}
+.reveal.in{opacity:1;transform:none}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width:940px){
+  .contact-body{grid-template-columns:1fr;gap:28px}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  .footer-brand{grid-column:1 / -1}
+}
+
+@media (max-width:880px){
+  .nav-toggle{display:grid}
+  .nav-links{
+    position:fixed;
+    top:74px;
+    left:0;right:0;
+    flex-direction:column;
+    align-items:stretch;
+    gap:4px;
+    background:rgba(43,27,18,.985);
+    -webkit-backdrop-filter:blur(14px);
+    backdrop-filter:blur(14px);
+    padding:16px 24px 26px;
+    border-bottom:1px solid rgba(201,162,126,.3);
+    box-shadow:0 24px 40px rgba(0,0,0,.5);
+    display:none;
+    max-height:calc(100vh - 74px);
+    overflow-y:auto;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 16px;font-size:15px}
+  .nav-cta > a{margin:8px 0 0;text-align:center;justify-content:center}
+}
+
+@media (max-width:640px){
+  .hero{padding:70px 20px 90px}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .btn{justify-content:center}
+  .card{margin-bottom:20px}
+  .steps li{flex-direction:column;gap:10px}
+  .step-num{min-width:auto}
+  .footer-inner{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .wa-float{width:52px;height:52px;bottom:18px;right:18px}
+  .wa-float svg{width:26px;height:26px}
+  .wa-float::after{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+  .reveal{opacity:1;transform:none}
+  .wa-float{animation:none}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===================== STATIC BACKGROUND LAYER ===================== -->
+<div class="bg-fixed" aria-hidden="true"></div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header">
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#home" class="brand">
+      <img src="Logo.jpg" alt="Estech Media" class="brand-logo">
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">Who We Are</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#approach">Our Approach</a></li>
+      <li><a href="#vision">Vision</a></li>
+      <li class="nav-cta"><a href="#contact">Work With Us</a></li>
+    </ul>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <span class="eyebrow">Technology &amp; Digital Solutions</span>
+      <h1>Your Digital World,<br>Designed, Developed<br>and <em>Secured.</em></h1>
+      <p>
+        Estech Media helps businesses, institutions and individuals establish, manage,
+        grow and protect their digital presence — all under one roof.
+      </p>
+      <div class="hero-actions">
+        <a href="#services" class="btn btn-primary">Explore Our Services</a>
+        <a href="#contact" class="btn btn-ghost">Let's Build Your Digital Future</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+
+    <!-- ===================== WHO WE ARE ===================== -->
+    <section class="card reveal" id="about">
+      <div class="section-head">
+        <span class="section-tag">Who We Are</span>
+        <h2>More than an online presence — a business tool built for growth.</h2>
+      </div>
+
+      <p style="color:var(--muted);font-size:1.02rem;margin-bottom:18px;">
+        Estech Media is a technology and digital solutions company established in 2023,
+        dedicated to helping businesses, institutions and individuals establish, manage,
+        grow and protect their digital presence.
+      </p>
+
+      <p style="color:var(--muted);font-size:1.02rem;margin-bottom:18px;">
+        We specialise in website design and development, web management, cybersecurity,
+        digital infrastructure and a broad range of web-based solutions. We combine
+        technical expertise, creativity and an understanding of business needs to deliver
+        digital products that are functional, secure, accessible and built for growth.
+      </p>
+
+      <p style="color:var(--muted);font-size:1.02rem;margin-bottom:18px;">
+        At Estech Media, we believe that a website should be more than an online presence.
+        It should be a business tool that communicates your identity, connects you with
+        your audience, strengthens your brand and creates opportunities.
+      </p>
+
+      <p style="color:var(--muted);font-size:1.02rem;">
+        Our approach is centred on providing comprehensive digital solutions under one roof,
+        allowing clients to access everything they need to build and maintain a strong
+        online presence.
+      </p>
+    </section>
+
+    <!-- ===================== OUR SERVICES ===================== -->
+    <section class="card reveal" id="services">
+      <div class="section-head">
+        <span class="section-tag">Our Services</span>
+        <h2>Comprehensive digital solutions under one roof.</h2>
+        <p>From the first line of code to long-term security and support — everything your
+           organisation needs to operate professionally online.</p>
+      </div>
+
+      <div class="services-grid">
+
+        <article class="service">
+          <span class="service-num">01</span>
+          <h3>Website Design and Development</h3>
+          <p class="lead">
+            We design and develop modern, responsive and user-friendly websites tailored
+            to the unique needs of each client.
+          </p>
+          <ul class="tick">
+            <li>Corporate and institutional websites</li>
+            <li>Business and company profile websites</li>
+            <li>E-commerce and online shopping platforms</li>
+            <li>News and media websites</li>
+            <li>Blogs and publishing platforms</li>
+            <li>Portfolio and personal websites</li>
+            <li>Custom website development</li>
+            <li>Content Management Systems (CMS)</li>
+            <li>Web applications and database-driven platforms</li>
+            <li>Website redesign and modernisation</li>
+          </ul>
+          <p class="note">
+            We focus on creating websites that work seamlessly across desktops, tablets
+            and mobile devices.
+          </p>
+        </article>
+
+        <article class="service">
+          <span class="service-num">02</span>
+          <h3>Website Management and Maintenance</h3>
+          <p class="lead">
+            A website requires continuous attention to remain relevant, functional and secure.
+            We provide ongoing management so you can concentrate on your core business.
+          </p>
+          <ul class="tick">
+            <li>Website content updates and publishing</li>
+            <li>Website administration</li>
+            <li>Technical maintenance and troubleshooting</li>
+            <li>Website backups and recovery</li>
+            <li>Performance optimisation</li>
+            <li>Security updates and monitoring</li>
+            <li>Domain and hosting management</li>
+            <li>Website upgrades and improvements</li>
+            <li>Database management</li>
+            <li>Website migration and restoration</li>
+          </ul>
+          <p class="note">
+            We help businesses keep their websites updated, operational and professionally
+            maintained.
+          </p>
+        </article>
+
+        <article class="service">
+          <span class="service-num">03</span>
+          <h3>Cybersecurity and Website Protection</h3>
+          <p class="lead">
+            As businesses increasingly depend on digital platforms, protecting websites,
+            systems and information has become essential.
+          </p>
+          <ul class="tick">
+            <li>Website security assessment</li>
+            <li>Website vulnerability identification</li>
+            <li>Security configuration and hardening</li>
+            <li>Malware detection and removal</li>
+            <li>Website access and user-permission management</li>
+            <li>Database security</li>
+            <li>Secure website development</li>
+            <li>SSL and HTTPS implementation</li>
+            <li>Backup and disaster recovery planning</li>
+            <li>Basic security awareness and consultancy</li>
+          </ul>
+          <p class="note">
+            Our objective is to help clients build and maintain safer digital environments
+            through responsible security practices.
+          </p>
+        </article>
+
+        <article class="service">
+          <span class="service-num">04</span>
+          <h3>Domain, Hosting and Email Solutions</h3>
+          <p class="lead">
+            We help businesses establish the technical foundation required to operate
+            professionally online.
+          </p>
+          <ul class="tick">
+            <li>Domain registration and management</li>
+            <li>Website hosting solutions</li>
+            <li>Business email setup</li>
+            <li>Hosting configuration</li>
+            <li>SSL certificate installation</li>
+            <li>DNS configuration</li>
+            <li>Server and hosting troubleshooting</li>
+            <li>Website and email migration</li>
+          </ul>
+          <p class="note">
+            From securing a domain name to establishing professional business email accounts,
+            we provide the technical support needed to get businesses online.
+          </p>
+        </article>
+
+        <article class="service">
+          <span class="service-num">05</span>
+          <h3>Digital Solutions and Web Consultancy</h3>
+          <p class="lead">
+            Every organisation has different technological requirements. We help clients
+            identify, implement and manage appropriate web-based solutions.
+          </p>
+          <ul class="tick">
+            <li>Digital transformation consultancy</li>
+            <li>Web technology advisory</li>
+            <li>CMS installation and configuration</li>
+            <li>Database development and management</li>
+            <li>Business process automation</li>
+            <li>Custom web-based systems</li>
+            <li>Website functionality integration</li>
+            <li>Third-party service and API integration</li>
+            <li>Technical support and troubleshooting</li>
+          </ul>
+          <p class="note">
+            We work with clients to turn ideas, operational challenges and business
+            requirements into practical digital solutions.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================== WHY CHOOSE US ===================== -->
+    <section class="card reveal" id="why">
+      <div class="section-head">
+        <span class="section-tag">Why Choose Us</span>
+        <h2>Why choose Estech Media?</h2>
+        <p>Technology that serves a purpose — built around your operational and commercial needs.</p>
+      </div>
+
+      <div class="why-grid">
+        <article class="why-item">
+          <div class="why-icon">◆</div>
+          <h3>Comprehensive Digital Solutions</h3>
+          <p>We bring website development, management, cybersecurity and digital consultancy
+             together under one roof.</p>
+        </article>
+
+        <article class="why-item">
+          <div class="why-icon">◆</div>
+          <h3>Business-Focused Technology</h3>
+          <p>We understand that technology must serve a purpose. Our solutions are designed
+             around the operational and commercial needs of our clients.</p>
+        </article>
+
+        <article class="why-item">
+          <div class="why-icon">◆</div>
+          <h3>Creativity Meets Technology</h3>
+          <p>We combine creative thinking with technical expertise to develop digital
+             platforms that are visually appealing and functionally effective.</p>
+        </article>
+
+        <article class="why-item">
+          <div class="why-icon">◆</div>
+          <h3>Long-Term Technical Support</h3>
+          <p>Our relationship with clients does not end when a website goes live. We provide
+             continued management, maintenance and technical assistance.</p>
+        </article>
+
+        <article class="why-item">
+          <div class="why-icon">◆</div>
+          <h3>Tailored Solutions</h3>
+          <p>We recognise that no two businesses are identical. We develop solutions based
+             on individual requirements, objectives and budgets.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== OUR APPROACH ===================== -->
+    <section class="card reveal" id="approach">
+      <div class="section-head">
+        <span class="section-tag">Our Approach</span>
+        <h2>A structured approach to delivering digital solutions.</h2>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <span class="step-num">01</span>
+          <div>
+            <h3>Consultation</h3>
+            <p>Understanding the client's business, objectives and technical requirements.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">02</span>
+          <div>
+            <h3>Planning</h3>
+            <p>Developing a suitable digital strategy and project framework.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">03</span>
+          <div>
+            <h3>Design and Development</h3>
+            <p>Building a solution that meets the agreed requirements.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">04</span>
+          <div>
+            <h3>Testing and Deployment</h3>
+            <p>Ensuring functionality, usability, compatibility and security before launch.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">05</span>
+          <div>
+            <h3>Management and Support</h3>
+            <p>Providing ongoing maintenance, updates and technical assistance.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===================== WHO WE SERVE ===================== -->
+    <section class="card reveal" id="serve">
+      <div class="section-head">
+        <span class="section-tag">Who We Serve</span>
+        <h2>Built for organisations of every size.</h2>
+        <p>Our services are designed for:</p>
+      </div>
+
+      <ul class="chips">
+        <li>Small and medium-sized enterprises (SMEs)</li>
+        <li>Corporate institutions</li>
+        <li>Government and non-governmental organisations</li>
+        <li>Media houses and publishing companies</li>
+        <li>Educational institutions</li>
+        <li>Retail and e-commerce businesses</li>
+        <li>Startups and entrepreneurs</li>
+        <li>Professionals and individuals</li>
+      </ul>
+    </section>
+
+    <!-- ===================== VISION & MISSION ===================== -->
+    <section class="card card--dark reveal" id="vision">
+      <div class="section-head">
+        <span class="section-tag">Vision &amp; Mission</span>
+        <h2>Empowering businesses through secure, accessible digital solutions.</h2>
+      </div>
+
+      <div class="vm-grid">
+        <div class="vm-item">
+          <span class="vm-label">Our Vision</span>
+          <p>
+            To become a trusted digital technology partner, empowering businesses and
+            institutions through innovative, accessible and secure digital solutions.
+          </p>
+        </div>
+
+        <div class="vm-item">
+          <span class="vm-label">Our Mission</span>
+          <p>
+            To simplify technology for businesses by providing reliable website development,
+            digital management, cybersecurity and comprehensive web-based solutions that
+            improve efficiency, strengthen digital presence and support sustainable growth.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== WORK WITH US / CONTACT ===================== -->
+    <section class="card card--dark reveal" id="contact">
+      <div class="section-head">
+        <span class="section-tag">Work With Us</span>
+        <h2>Let's build your digital future.</h2>
+        <p>
+          Whether you are starting a new business, building your first website, upgrading an
+          existing digital platform or looking to improve your website's security and
+          performance, Estech Media is ready to help.
+        </p>
+      </div>
+
+      <div class="contact-body">
+
+        <div>
+          <p style="color:rgba(255,255,255,.85);font-size:1.02rem;margin-bottom:26px;">
+            We bring your digital ideas to life and provide the technical support to keep
+            them running. Reach out by email or WhatsApp — we usually reply within one
+            business day.
+          </p>
+
+          <div class="contact-actions">
+            <a href="mailto:Estechmedia@gmail.com" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px;">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 6-10 7L2 6"/>
+              </svg>
+              Email Us
+            </a>
+
+            <a href="https://wa.me/260973019907?text=Hello%20Estech%20Media%2C%20I%27d%20like%20to%20discuss%20a%20project."
+               target="_blank" rel="noopener" class="btn btn-wa">
+              <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16.004 0h-.008C7.174 0 0 7.176 0 16c0 3.5.946 6.77 2.6 9.6L.08 32l6.6-2.47A15.9 15.9 0 0016.004 32C24.83 32 32 24.824 32 16S24.83 0 16.004 0zm0 29.2c-2.87 0-5.54-.78-7.84-2.14l-.56-.34-3.92 1.46 1.48-3.82-.36-.58A13.14 13.14 0 012.8 16c0-7.28 5.92-13.2 13.2-13.2S29.2 8.72 29.2 16s-5.92 13.2-13.196 13.2z"/>
+                <path d="M23.32 18.9c-.4-.2-2.36-1.16-2.72-1.3-.36-.13-.63-.2-.9.2-.26.4-1.02 1.3-1.25 1.56-.23.27-.46.3-.86.1-.4-.2-1.68-.62-3.2-1.98-1.18-1.05-1.98-2.35-2.2-2.75-.23-.4-.02-.62.17-.82.18-.18.4-.46.6-.7.2-.23.26-.4.4-.66.13-.27.06-.5-.03-.7-.1-.2-.9-2.16-1.23-2.96-.32-.78-.65-.67-.9-.68h-.76c-.27 0-.7.1-1.06.5-.36.4-1.4 1.36-1.4 3.32s1.43 3.86 1.63 4.12c.2.27 2.82 4.3 6.83 6.03.95.41 1.7.66 2.28.84.96.3 1.83.26 2.52.16.77-.11 2.36-.96 2.7-1.9.33-.93.33-1.73.23-1.9-.1-.16-.36-.26-.76-.46z"/>
+              </svg>
+              Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-info">
+
+          <!-- Email -->
+          <a href="mailto:Estechmedia@gmail.com" class="contact-row">
+            <span class="ci">
+              <svg class="stroke" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 6-10 7L2 6"/>
+              </svg>
+            </span>
+            <span>
+              <span class="lbl">Email</span>
+              <span class="val">Estechmedia@gmail.com</span>
+            </span>
+            <span class="arrow">→</span>
+          </a>
+
+          <!-- WhatsApp / Phone -->
+          <a href="https://wa.me/260973019907?text=Hello%20Estech%20Media%2C%20I%27d%20like%20to%20discuss%20a%20project."
+             target="_blank" rel="noopener" class="contact-row">
+            <span class="ci wa">
+              <svg class="fill" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16.004 0h-.008C7.174 0 0 7.176 0 16c0 3.5.946 6.77 2.6 9.6L.08 32l6.6-2.47A15.9 15.9 0 0016.004 32C24.83 32 32 24.824 32 16S24.83 0 16.004 0zm0 29.2c-2.87 0-5.54-.78-7.84-2.14l-.56-.34-3.92 1.46 1.48-3.82-.36-.58A13.14 13.14 0 012.8 16c0-7.28 5.92-13.2 13.2-13.2S29.2 8.72 29.2 16s-5.92 13.2-13.196 13.2z"/>
+                <path d="M23.32 18.9c-.4-.2-2.36-1.16-2.72-1.3-.36-.13-.63-.2-.9.2-.26.4-1.02 1.3-1.25 1.56-.23.27-.46.3-.86.1-.4-.2-1.68-.62-3.2-1.98-1.18-1.05-1.98-2.35-2.2-2.75-.23-.4-.02-.62.17-.82.18-.18.4-.46.6-.7.2-.23.26-.4.4-.66.13-.27.06-.5-.03-.7-.1-.2-.9-2.16-1.23-2.96-.32-.78-.65-.67-.9-.68h-.76c-.27 0-.7.1-1.06.5-.36.4-1.4 1.36-1.4 3.32s1.43 3.86 1.63 4.12c.2.27 2.82 4.3 6.83 6.03.95.41 1.7.66 2.28.84.96.3 1.83.26 2.52.16.77-.11 2.36-.96 2.7-1.9.33-.93.33-1.73.23-1.9-.1-.16-.36-.26-.76-.46z"/>
+              </svg>
+            </span>
+            <span>
+              <span class="lbl">WhatsApp</span>
+              <span class="val">+260 973 019 907</span>
+            </span>
+            <span class="arrow">→</span>
+          </a>
+
+          <!-- Location -->
+          <a href="https://maps.google.com/?q=Lusaka,Zambia"
+             target="_blank" rel="noopener" class="contact-row">
+            <span class="ci">
+              <svg class="stroke" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </span>
+            <span>
+              <span class="lbl">Location</span>
+              <span class="val">Lusaka, Zambia</span>
+            </span>
+            <span class="arrow">→</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /.wrap -->
+</main>
+
+<!-- ===================== FLOATING WHATSAPP BUTTON ===================== -->
+<a href="https://wa.me/260973019907?text=Hello%20Estech%20Media%2C%20I%27d%20like%20to%20discuss%20a%20project."
+   target="_blank" rel="noopener"
+   class="wa-float" aria-label="Chat with Estech Media on WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16.004 0h-.008C7.174 0 0 7.176 0 16c0 3.5.946 6.77 2.6 9.6L.08 32l6.6-2.47A15.9 15.9 0 0016.004 32C24.83 32 32 24.824 32 16S24.83 0 16.004 0zm0 29.2c-2.87 0-5.54-.78-7.84-2.14l-.56-.34-3.92 1.46 1.48-3.82-.36-.58A13.14 13.14 0 012.8 16c0-7.28 5.92-13.2 13.2-13.2S29.2 8.72 29.2 16s-5.92 13.2-13.196 13.2z"/>
+    <path d="M23.32 18.9c-.4-.2-2.36-1.16-2.72-1.3-.36-.13-.63-.2-.9.2-.26.4-1.02 1.3-1.25 1.56-.23.27-.46.3-.86.1-.4-.2-1.68-.62-3.2-1.98-1.18-1.05-1.98-2.35-2.2-2.75-.23-.4-.02-.62.17-.82.18-.18.4-.46.6-.7.2-.23.26-.4.4-.66.13-.27.06-.5-.03-.7-.1-.2-.9-2.16-1.23-2.96-.32-.78-.65-.67-.9-.68h-.76c-.27 0-.7.1-1.06.5-.36.4-1.4 1.36-1.4 3.32s1.43 3.86 1.63 4.12c.2.27 2.82 4.3 6.83 6.03.95.41 1.7.66 2.28.84.96.3 1.83.26 2.52.16.77-.11 2.36-.96 2.7-1.9.33-.93.33-1.73.23-1.9-.1-.16-.36-.26-.76-.46z"/>
+  </svg>
+</a>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <a href="#home" class="brand">
+        <span class="brand-text">Beyond Creativity</span>
+      </a>
+      <p>Your Digital World, Designed, Developed and Secured. Comprehensive digital
+         solutions under one roof.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#services">Website Design & Development</a>
+      <a href="#services">Website Management</a>
+      <a href="#services">Cybersecurity</a>
+      <a href="#services">Domain, Hosting & Email</a>
+      <a href="#services">Digital Consultancy</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Get in Touch</h4>
+      <a href="mailto:Estechmedia@gmail.com">
+        <svg class="stroke" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>
+        </svg>
+        Estechmedia@gmail.com
+      </a>
+      <a href="https://wa.me/260973019907?text=Hello%20Estech%20Media%2C%20I%27d%20like%20to%20discuss%20a%20project."
+         target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16.004 0h-.008C7.174 0 0 7.176 0 16c0 3.5.946 6.77 2.6 9.6L.08 32l6.6-2.47A15.9 15.9 0 0016.004 32C24.83 32 32 24.824 32 16S24.83 0 16.004 0zm0 29.2c-2.87 0-5.54-.78-7.84-2.14l-.56-.34-3.92 1.46 1.48-3.82-.36-.58A13.14 13.14 0 012.8 16c0-7.28 5.92-13.2 13.2-13.2S29.2 8.72 29.2 16s-5.92 13.2-13.196 13.2z"/>
+          <path d="M23.32 18.9c-.4-.2-2.36-1.16-2.72-1.3-.36-.13-.63-.2-.9.2-.26.4-1.02 1.3-1.25 1.56-.23.27-.46.3-.86.1-.4-.2-1.68-.62-3.2-1.98-1.18-1.05-1.98-2.35-2.2-2.75-.23-.4-.02-.62.17-.82.18-.18.4-.46.6-.7.2-.23.26-.4.4-.66.13-.27.06-.5-.03-.7-.1-.2-.9-2.16-1.23-2.96-.32-.78-.65-.67-.9-.68h-.76c-.27 0-.7.1-1.06.5-.36.4-1.4 1.36-1.4 3.32s1.43 3.86 1.63 4.12c.2.27 2.82 4.3 6.83 6.03.95.41 1.7.66 2.28.84.96.3 1.83.26 2.52.16.77-.11 2.36-.96 2.7-1.9.33-.93.33-1.73.23-1.9-.1-.16-.36-.26-.76-.46z"/>
+        </svg>
+        +260 973 019 907
+      </a>
+      <a href="https://maps.google.com/?q=Lusaka,Zambia" target="_blank" rel="noopener">
+        <svg class="stroke" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        Lusaka, Zambia
+      </a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© <span id="year">2025</span> Estech Media. All rights reserved.</span>
+    <span>
+      <a href="https://wa.me/260973019907" target="_blank" rel="noopener">+260 973 019 907</a>
+      <span class="sep">·</span>
+      <a href="mailto:estechmedia@gmail.com">estechmedia@gmail.com</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+/* ---------------- Mobile navigation ---------------- */
+(function () {
+  const toggle = document.getElementById('navToggle');
+  const links  = document.getElementById('navLinks');
+
+  toggle.addEventListener('click', function () {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+    toggle.textContent = open ? '✕' : '☰';
+  });
+
+  links.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.textContent = '☰';
+    });
+  });
+})();
+
+/* ---------------- Scroll reveal ---------------- */
+(function () {
+  const items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+
+  const io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+
+  items.forEach(function (el) { io.observe(el); });
+})();
+
+/* ---------------- Auto footer year ---------------- */
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
